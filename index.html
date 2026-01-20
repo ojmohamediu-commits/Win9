@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LiteCraft - أكواد المابات والأسلحة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #00d2ff;
+            --secondary-color: #3a7bd5;
+            --bg-dark: #0f0f0f;
+            --card-bg: #1a1a1a;
+            --text-white: #ffffff;
+            --accent-gold: #ffd700;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* واجهة الاشتراك الإجبارية */
+        #sub-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .sub-box {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 0 30px rgba(0, 210, 255, 0.3);
+        }
+
+        .btn-sub {
+            background: #ff0000;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 20px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        /* المحتوى الرئيسي */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: none; /* يظهر بعد الاشتراك */
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        h1 { color: var(--primary-color); font-size: 2.5rem; }
+        
+        .section-title {
+            border-right: 5px solid var(--accent-gold);
+            padding-right: 15px;
+            margin: 40px 0 20px;
+            color: var(--accent-gold);
+        }
+
+        /* شبكة الكروت */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s;
+            border: 1px solid #333;
+            position: relative;
+        }
+
+        .card:hover { transform: translateY(-10px); border-color: var(--primary-color); }
+
+        .card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .code-display {
+            background: #000;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: monospace;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+        }
+
+        .copy-btn {
+            background: var(--primary-color);
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .copy-btn:active { transform: scale(0.95); }
+
+        /* تنبيه النسخ */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent-gold);
+            color: black;
+            padding: 10px 25px;
+            border-radius: 20px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="sub-overlay">
+        <div class="sub-box">
+            <img src="https://via.placeholder.com/100" alt="Logo" style="border-radius: 50%; margin-bottom: 20px; border: 3px solid #00d2ff;">
+            <h2>مرحباً بك في موقع LiteCraft</h2>
+            <p>يجب عليك الاشتراك في القناة أولاً لتتمكن من الوصول إلى الأكواد</p>
+            <button class="btn-sub" onclick="subscribe()">اشتراك الآن لتفعيل الأكواد</button>
+        </div>
+    </div>
+
+    <div class="container" id="main-content">
+        <header>
+            <h1>أكواد LiteCraft الحصرية 💎</h1>
+            <p>جميع الأكواد التي استعرضتها في الفيديو تجدها هنا</p>
+        </header>
+
+        <h2 class="section-title">قسم المابات والأنظمة</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>كود النظام</h3>
+                <div class="code-display" id="c1">14360496655</div>
+                <button class="copy-btn" onclick="copyCode('c1')">نسخ الكود</button>
+            </div>
+            <div class="card">
+                <h3>كود الماب الأول</h3>
+                <div class="code-display" id="c2">6881915737</div>
+                <button class="copy-btn" onclick="copyCode('c2')">نسخ الكود</button>
+            </div>
+            <div class="card">
+                <h3>كود الماب الثاني</h3>
+                <div class="code-display" id="c3">13967333450</div>
+                <button class="copy-btn" onclick="copyCode('c3')">نسخ الكود</button>
+            </div>
+            <div class="card">
+                <h3>كود الماب الثالث</h3>
+                <div class="code-display" id="c4">6971648467</div>
+                <button class="copy-btn" onclick="copyCode('c4')">نسخ الكود</button>
+            </div>
+        </div>
+
+        <h2 class="section-title">قسم الأسلحة (MM2)</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>السلاح الأول</h3>
+                <div class="code-display" id="w1">7145570052</div>
+                <button class="copy-btn" onclick="copyCode('w1')">نسخ الكود</button>
+            </div>
+            <div class="card">
+                <h3>السلاح الثاني</h3>
+                <div class="code-display" id="w2">10091365017</div>
+                <button class="copy-btn" onclick="copyCode('w2')">نسخ الكود</button>
+            </div>
+            <div class="card">
+                <h3>السلاح الثالث</h3>
+                <div class="code-display" id="w3">14348315947</div>
+                <button class="copy-btn" onclick="copyCode('w3')">نسخ الكود</button>
+            </div>
+            <div class="card">
+                <h3>السلاح الرابع</h3>
+                <div class="code-display" id="w4">15836475747</div>
+                <button class="copy-btn" onclick="copyCode('w4')">نسخ الكود</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">تم نسخ الكود بنجاح! ✅</div>
+
+    <script>
+        const channelURL = "https://www.youtube.com/@LiteCraft123";
+
+        function subscribe() {
+            // فتح القناة في نافذة جديدة
+            window.open(channelURL, '_blank');
+            
+            // إخفاء واجهة الاشتراك وإظهار المحتوى
+            setTimeout(() => {
+                document.getElementById('sub-overlay').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+            }, 1000);
+        }
+
+        function copyCode(id) {
+            const codeText = document.getElementById(id).innerText;
+            navigator.clipboard.writeText(codeText).then(() => {
+                const toast = document.getElementById('toast');
+                toast.style.display = 'block';
+                setTimeout(() => { toast.style.display = 'none'; }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
